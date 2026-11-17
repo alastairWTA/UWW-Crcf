@@ -299,7 +299,7 @@ small {
     .grid-inputs, .input-row, .grid { grid-template-columns: 1fr !important; }
     #tncrb-comparison { flex-direction: column; gap: 1rem; }
     .comp-sign { transform: rotate(90deg); line-height: 1; }
-    .app-tabs { overflow-x: auto; white-space: nowrap; justify-content: flex-start; padding: 5px; -webkit-overflow-scrolling: touch; }
+    .app-tabs { overflow-x: auto; white-space: nowrap; justify-content: flex-start !important; padding: 5px; -webkit-overflow-scrolling: touch; }
     .app-tab { flex: 0 0 auto; }
 }
 

@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             
             updateAllFinancials();
+            history.replaceState(null, '', '#' + panelId);
         });
     });
 
@@ -328,4 +329,16 @@ document.addEventListener('DOMContentLoaded', () => {
     
     const baselineInputs = document.querySelectorAll('#baseline-section input');
     baselineInputs.forEach(i => i.addEventListener('input', updateLvl1Calculations));
+
+    // --- Deep link: open tab from URL hash (eg #building-data) ---
+    const hashTab = document.querySelector(`.app-tab[data-tab="${location.hash.slice(1)}"]`);
+    if (hashTab) {
+        hashTab.click();
+        // Stop the browser jumping to the panel anchor; show the active tab in the scrollable tab bar
+        requestAnimationFrame(() => {
+            window.scrollTo(0, 0);
+            const bar = hashTab.parentElement;
+            bar.scrollLeft = hashTab.offsetLeft - (bar.clientWidth - hashTab.offsetWidth) / 2;
+        });
+    }
 });
